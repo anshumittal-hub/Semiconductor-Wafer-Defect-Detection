@@ -13,7 +13,7 @@ from PIL import Image
 
 # 1. PROJECT PATHS
 BASE_PATH = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = BASE_PATH
+MODEL_DIR = os.path.join(BASE_PATH, "Models")
 
 # 2. FIND SAVED MODEL
 model_files = [
