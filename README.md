@@ -77,3 +77,8 @@ semiconductor-wafer-defect-detection/
 ├── project_results.csv
 ├── project_architecture.jpeg
 └── README.md
+## 📄 Project Documentation
+
+For a detailed explanation of the project, dataset, methodology, model evaluation, results, limitations, and future work, see the full project report:
+
+[Download Project Report (PDF)](Documentation/Project_Report.pdf)
