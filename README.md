@@ -51,3 +51,6 @@ The project follows a deep learning-based workflow for semiconductor wafer defec
 🎯 Project Objective
 
 To explore how deep learning and computer vision can support automated semiconductor wafer defect classification.
+## 🏗️ Project Architecture
+
+![Project Architecture](project_architecture.jpeg)
