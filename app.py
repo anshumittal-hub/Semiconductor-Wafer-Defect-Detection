@@ -12,8 +12,8 @@ import cv2
 from PIL import Image
 
 # 1. PROJECT PATHS
-BASE_PATH = "/content/drive/MyDrive/Semiconductor_AI_Project"
-MODEL_DIR = os.path.join(BASE_PATH, "Models")
+BASE_PATH = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = BASE_PATH
 
 # 2. FIND SAVED MODEL
 model_files = [
