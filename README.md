@@ -62,14 +62,14 @@ To explore how deep learning and computer vision can support automated semicondu
 
 semiconductor-wafer-defect-detection/
 │
-├── Models/
+├── models/
 │   ├── semiconductor_wafer_final.keras
 │   └── class_names.npy
 │
 ├── app.py
 ├── streamline_app.py
-├── semiconductor_wafer_defect_detection.ipynb
 ├── requirements.txt
+├── semiconductor-wafer-defect-detection.ipynb
 ├── classification_report.txt
 ├── confusion_matrix.png
 ├── defect_distribution.png
