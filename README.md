@@ -81,4 +81,4 @@ semiconductor-wafer-defect-detection/
 
 For a detailed explanation of the project, dataset, methodology, model evaluation, results, limitations, and future work, see the full project report:
 
-[Download Project Report (PDF)](Documentation/Project_Report.pdf)
+[Download Project Report (PDF)](Documentation/Semiconductor_Wafer_Defect_Detection_Project_Report_Anshu.pdf)
