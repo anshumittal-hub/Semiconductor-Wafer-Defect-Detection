@@ -1,4 +1,8 @@
-🚀 Live Demo
+# Semiconductor Wafer Defect Detection
+
+## 🚀 Live Demo
+
+[Open Semiconductor Wafer Defect Detection App](https://semiconductor-wafer-defect-detection-kswxvrzdeupm7dzdg2tba2.streamlit.app)
 
 Check out the live application here:
 
