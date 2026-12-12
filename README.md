@@ -37,3 +37,17 @@ The CNN model was evaluated on the WM-811K semiconductor wafer dataset.
 - NumPy
 - Streamlit
 - Convolutional Neural Networks (CNN)
+🔬 Methodology
+
+The project follows a deep learning-based workflow for semiconductor wafer defect classification.
+
+1. Dataset: Used the WM-811K wafer map dataset.
+2. Data Preprocessing: Cleaned the dataset, removed unlabelled samples and prepared wafer maps for model training.
+3. Class Classification: Worked with nine defect categories.
+4. Model Development: Developed a Convolutional Neural Network (CNN) using TensorFlow and Keras.
+5. Model Evaluation: Evaluated performance using accuracy, balanced accuracy, loss and a confusion matrix.
+6. Deployment: Integrated the trained model into an interactive Streamlit dashboard for wafer map predictions.
+
+🎯 Project Objective
+
+To explore how deep learning and computer vision can support automated semiconductor wafer defect classification.
