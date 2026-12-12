@@ -58,3 +58,22 @@ To explore how deep learning and computer vision can support automated semicondu
 ## 🏗️ Project Architecture
 
 ![Project Architecture](project_architecture.jpeg)
+📁 Project Structure
+
+semiconductor-wafer-defect-detection/
+│
+├── Models/
+│   ├── semiconductor_wafer_final.keras
+│   └── class_names.npy
+│
+├── app.py
+├── streamline_app.py
+├── semiconductor_wafer_defect_detection.ipynb
+├── requirements.txt
+├── classification_report.txt
+├── confusion_matrix.png
+├── defect_distribution.png
+├── training_performance.png
+├── project_results.csv
+├── project_architecture.jpeg
+└── README.md
