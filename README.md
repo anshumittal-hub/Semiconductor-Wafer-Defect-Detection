@@ -1,5 +1,7 @@
-# Semiconductor Wafer Defect Detection
+🚀 Live Demo
 
-🔴 **Live Demo:** [Open Dashboard](PASTE_YOUR_STREAMLIT_URL_HERE)
+Check out the live application here:
 
-A CNN-based deep learning project for classifying semiconductor wafer defects using the WM-811K dataset.
+Semiconductor Wafer Defect Detection Dashboard
+
+A CNN-based deep learning application for semiconductor wafer defect classification using the WM-811K dataset.
