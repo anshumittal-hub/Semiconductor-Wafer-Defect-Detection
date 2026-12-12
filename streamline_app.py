@@ -16,29 +16,65 @@ st.set_page_config(
 BASE_PATH = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE_PATH, "Models")
 
-MODEL_PATH = os.path.join(
-    MODEL_DIR, "semiconductor_wafer_final.keras"
-)
 
-CLASS_PATH = os.path.join(MODEL_DIR, "class_names.npy")
+# Search in Models folder and repository root
+def find_file(filename):
+    locations = [
+        os.path.join(MODEL_DIR, filename),
+        os.path.join(BASE_PATH, filename)
+    ]
+
+    for path in locations:
+        if os.path.isfile(path):
+            return path
+
+    return None
+
+
+MODEL_PATH = find_file("semiconductor_wafer_final.keras")
+CLASS_PATH = find_file("class_names.npy")
+
+
+st.title("Semiconductor Wafer Defect Detection System")
+st.write("CNN-based semiconductor wafer defect classification.")
+
+
+# Check files before loading
+if MODEL_PATH is None:
+    st.error(
+        "Model file not found. Please check that "
+        "semiconductor_wafer_final.keras is uploaded "
+        "inside Models or the repository root."
+    )
+    st.stop()
+
+if CLASS_PATH is None:
+    st.error(
+        "class_names.npy not found. Please upload it "
+        "inside Models or the repository root."
+    )
+    st.stop()
 
 
 @st.cache_resource
-def load_model():
+def load_model(path):
     return tf.keras.models.load_model(
-        MODEL_PATH,
+        path,
         compile=False
     )
 
 
-model = load_model()
-class_names = np.load(CLASS_PATH, allow_pickle=True).tolist()
+try:
+    model = load_model(MODEL_PATH)
+    class_names = np.load(
+        CLASS_PATH,
+        allow_pickle=True
+    ).tolist()
 
-st.title("Semiconductor Wafer Defect Detection System")
+except Exception as e:
+    st.error(f"Model loading failed: {e}")
+    st.stop()
 
-st.write(
-    "CNN-based semiconductor wafer defect classification."
-)
 
 uploaded_file = st.file_uploader(
     "Upload Wafer Map",
@@ -47,12 +83,15 @@ uploaded_file = st.file_uploader(
 
 
 def preprocess(file):
+
     if file.name.lower().endswith(".npy"):
         wafer = np.load(BytesIO(file.getvalue()))
         wafer = np.squeeze(wafer)
+
     else:
         image = Image.open(file).convert("L")
         image = np.array(image)
+
         wafer = np.rint(
             image.astype(np.float32) / 127.5
         )
@@ -81,11 +120,14 @@ if uploaded_file is not None:
         model_input, wafer = preprocess(uploaded_file)
 
         prediction = model.predict(
-            model_input, verbose=0
+            model_input,
+            verbose=0
         )[0]
 
         if len(prediction) != len(class_names):
-            raise ValueError("Model and class names mismatch.")
+            raise ValueError(
+                "Model and class names mismatch."
+            )
 
         index = int(np.argmax(prediction))
 
