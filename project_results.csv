@@ -1,0 +1,2 @@
+Dataset Size,Training Samples,Testing Samples,Number of Classes,Testing Accuracy,Testing Loss,Balanced Accuracy
+172950,22271,5568,9,0.8936781883239746,0.3093721568584442,0.8930492642696185
