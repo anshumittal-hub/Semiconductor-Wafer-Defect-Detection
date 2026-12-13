@@ -4,8 +4,7 @@ A deep learning–based computer vision system for automated multi-class semicon
 
 ## 🚀 Live Demo
 
-**[Open Semiconductor Wafer Defect Detection App](https://streamlit.app)**
-
+[Open Semiconductor Wafer Defect Detection App](https://semiconductor-wafer-defect-detection-kswxvrzdeupm7dzdg2tba2.streamlit.app)
 ---
 
 ## 🎯 Project Objective
