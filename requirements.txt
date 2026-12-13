@@ -3,3 +3,6 @@ tensorflow
 numpy
 pillow
 opencv-python-headless
+pandas
+scikit-learn
+matplotlib
