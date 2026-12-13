@@ -1,81 +1,139 @@
-# 🔬 Semiconductor Wafer Defect Detection
+Semiconductor Wafer Defect Detection Using Deep Learning
 
-A deep learning–based computer vision system for automated multi-class semiconductor wafer map defect classification using Convolutional Neural Networks (CNNs) trained on the **WM-811K** dataset.
+An end-to-end computer vision project for automated semiconductor wafer map defect classification using Convolutional Neural Networks (CNNs) and the WM-811K dataset.
 
-## 🚀 Live Demo
+Developed by: Anshu Mittal
+Domain: Artificial Intelligence | Deep Learning | Computer Vision
+Framework: TensorFlow / Keras
+Deployment: Streamlit
 
-**[Open Semiconductor Wafer Defect Detection App](https://streamlit.app)**
+⸻
 
----
+1. Project Overview
 
-## 🎯 Project Objective
+Semiconductor manufacturing requires reliable inspection methods to identify defect patterns on silicon wafers. These patterns can provide useful information about manufacturing inconsistencies and production quality.
 
-Semiconductor fabrication relies on early, accurate identification of spatial defect patterns on silicon wafers to diagnose manufacturing anomalies and improve yield. This project explores an end-to-end deep learning pipeline—from raw wafer map preprocessing and class-imbalance mitigation to interactive model deployment—to automate defect classification across nine distinct wafer pattern categories.
+This project develops a deep learning-based system that classifies semiconductor wafer maps into nine defect categories.
 
----
+The system includes:
 
-## 📊 Model Performance
+* Dataset preprocessing and preparation.
+* Wafer map image classification.
+* CNN-based model training.
+* Model evaluation using classification metrics.
+* Interactive prediction through a Streamlit application.
 
-The CNN model was evaluated on a held-out test split of the WM-811K semiconductor wafer dataset:
+2. Project Objectives
 
-| Evaluation Metric | Result |
-| :--- | :--- |
-| **Test Accuracy** | **89.37%** |
-| **Balanced Accuracy** | **89.30%** |
-| **Test Loss** | **0.309** |
+* Develop an automated wafer defect classification pipeline.
+* Apply deep learning techniques to semiconductor inspection.
+* Evaluate classification performance across multiple defect categories.
+* Explore the challenges of class imbalance in wafer map datasets.
+* Deploy the trained model through an interactive web application.
 
-> **Key Technical Highlight:** Because the WM-811K dataset exhibits severe class imbalance across defect types, we addressed class skew during training using **class weighting and data augmentation** and tracked **Balanced Accuracy (89.30%)** alongside overall accuracy to ensure strong minority-class generalization.
+3. Dataset
 
----
+Dataset: WM-811K Wafer Map Dataset
 
-## 📈 Project Visualizations
+The project uses wafer map samples representing different spatial defect patterns.
 
-### 1. Defect Distribution
-![Defect Distribution](results/defect_distribution.png)
+Classification Categories
 
-### 2. Training Performance
-![Training Performance](results/training_performance.png)
+1. Center
+2. Donut
+3. Edge-Loc
+4. Edge-Ring
+5. Loc
+6. Near-full
+7. Random
+8. Scratch
+9. None
 
-### 3. Confusion Matrix
-![Confusion Matrix](results/confusion_matrix.png)
+Unlabelled samples are excluded from supervised classification.
 
----
+4. Methodology
 
-## 🏗 Project Architecture
+The project follows an end-to-end machine learning workflow.
 
-![Project Architecture](results/project_architecture.jpeg)
+Stage 1: Data Preparation
 
----
+* Load and inspect wafer map data.
+* Extract defect labels.
+* Filter unlabelled samples.
+* Prepare input data for model training.
 
-## 🔬 Methodology
+Stage 2: Preprocessing
 
-1. **Dataset Acquisition:** Utilized the real-world **WM-811K** wafer map dataset containing labeled semiconductor wafer dies.
-2. **Data Preprocessing:** Filtered out unlabeled wafer maps, standardized spatial dimensions, normalized pixel/die states, and partitioned data into training, validation, and test splits.
-3. **Multi-Class Classification:** Trained the model to distinguish across **9 defect categories** (*Center, Donut, Edge-Loc, Edge-Ring, Loc, Near-full, Random, Scratch, and None*).
-4. **Model Development:** Designed and trained a custom Convolutional Neural Network (CNN) in TensorFlow/Keras with regularization to prevent overfitting.
-5. **Evaluation & Error Analysis:** Assessed generalization using Test Accuracy, Balanced Accuracy, categorical cross-entropy loss, per-class precision/recall (`results/classification_report.txt`), and a confusion matrix.
-6. **Deployment:** Deployed the trained `.keras` model into an interactive **Streamlit** web application for real-time wafer map inference.
+* Standardize wafer map dimensions.
+* Normalize input representations.
+* Prepare training, validation and test datasets.
 
----
+Stage 3: Model Development
 
-## 🛠 Technologies Used
+* Build a Convolutional Neural Network using TensorFlow/Keras.
+* Train the network for nine-class classification.
+* Apply regularization techniques.
 
-* **Languages & Core Libraries:** Python, NumPy
-* **Deep Learning:** TensorFlow, Keras (Convolutional Neural Networks)
-* **Image Processing:** OpenCV, Pillow (PIL)
-* **Deployment & Visualization:** Streamlit, Matplotlib / Seaborn
+Stage 4: Model Evaluation
 
----
+Evaluate the model using:
 
-## 📁 Project Structure
+* Accuracy
+* Balanced Accuracy
+* Test Loss
+* Precision
+* Recall
+* F1-score
+* Confusion Matrix
 
-```text
+Stage 5: Deployment
+
+Integrate the trained model into a Streamlit application for interactive wafer defect predictions.
+
+5. Model Performance
+
+The reported results on the held-out test split are:
+
+Evaluation Metric	Result
+Test Accuracy	89.37%
+Balanced Accuracy	89.30%
+Test Loss	0.309
+
+These are the results reported by the current project evaluation. Further independent validation and architecture comparisons can be conducted as future research.
+
+6. Project Visualizations
+
+Defect Distribution
+
+Training Performance
+
+Confusion Matrix
+
+Project Architecture
+
+7. Technology Stack
+
+Area	Technologies
+Programming	Python
+Deep Learning	TensorFlow, Keras
+Computer Vision	OpenCV, Pillow
+Numerical Computing	NumPy
+Data Analysis	Pandas, Scikit-learn
+Visualization	Matplotlib, Seaborn
+Deployment	Streamlit
+Version Control	Git, GitHub
+
+8. Repository Structure
+
 Semiconductor-Wafer-Defect-Detection/
+│
 ├── documentation/
 │   └── Semiconductor Wafer Defect Detection Project Report Anshu Mittal.pdf
+│
 ├── models/
 │   ├── semiconductor_wafer_final.keras
 │   └── class_names.npy
+│
 ├── results/
 │   ├── classification_report.txt
 │   ├── confusion_matrix.png
@@ -83,35 +141,68 @@ Semiconductor-Wafer-Defect-Detection/
 │   ├── project_architecture.jpeg
 │   ├── project_results.csv
 │   └── training_performance.png
+│
 ├── streamline_app.py
 ├── semiconductor-wafer-defect-detection.ipynb
 ├── requirements.txt
 ├── LICENSE
 └── README.md
-```
 
----
+9. Installation and Usage
 
-## 💻 Local Installation & Reproducibility
+Clone the Repository
 
-To run the Streamlit inference dashboard locally:
+git clone https://github.com/anshumittal-hub/Semiconductor-Wafer-Defect-Detection.git
 
-```bash
-# 1. Clone the repository
-git clone https://github.com
+Navigate to the Project
+
 cd Semiconductor-Wafer-Defect-Detection
 
-# 2. Install dependencies
+Install Dependencies
+
 pip install -r requirements.txt
 
-# 3. Launch the Streamlit app
+Run the Application
+
 streamlit run streamline_app.py
-```
 
----
+10. Live Demonstration
 
-## 📄 Project Documentation
+The project includes an interactive Streamlit application for wafer map prediction.
 
-For a comprehensive breakdown of the dataset analysis, architecture choices, experimental results, limitations, and future work, view the full technical report:
+Open the Streamlit Application
 
-**[Download Project Report (PDF)](documentation/Semiconductor%20Wafer%20Defect%20Detection%20Project%20Report%20Anshu%20Mittal.pdf)**
+11. Current Limitations
+
+* Performance depends on the quality and distribution of the training data.
+* Minority defect categories require careful evaluation.
+* Results on WM-811K do not automatically establish generalization to other semiconductor manufacturing datasets.
+* Additional explainability and cross-dataset validation studies would strengthen the research.
+
+12. Future Research Directions
+
+Potential extensions include:
+
+* Comparative evaluation of CNN architectures.
+* Class imbalance handling and ablation studies.
+* Grad-CAM-based model explainability.
+* Model confidence calibration.
+* Inference speed and computational efficiency analysis.
+* Evaluation on additional wafer map datasets.
+
+13. Research Relevance
+
+This project explores the intersection of deep learning, computer vision and semiconductor manufacturing.
+
+It provides a practical foundation for investigating automated visual inspection and intelligent defect classification systems.
+
+14. Author
+
+Anshu Mittal
+B.Tech Computer Science and Engineering (Artificial Intelligence)
+
+GitHub: anshumittal-hub
+
+⸻
+
+This repository is an academic and portfolio project. Reported performance metrics reflect the current project’s evaluation and should not be interpreted as a guarantee of performance in industrial manufacturing environments.
