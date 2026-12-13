@@ -44,14 +44,14 @@ if MODEL_PATH is None:
     st.error(
         "Model file not found. Please check that "
         "semiconductor_wafer_final.keras is uploaded "
-        "inside Models or the repository root."
+        "inside models or the repository root."
     )
     st.stop()
 
 if CLASS_PATH is None:
     st.error(
         "class_names.npy not found. Please upload it "
-        "inside Models or the repository root."
+        "inside models or the repository root."
     )
     st.stop()
 
