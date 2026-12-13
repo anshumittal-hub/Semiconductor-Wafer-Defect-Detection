@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 BASE_PATH = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = os.path.join(BASE_PATH, "Models")
+MODEL_DIR = os.path.join(BASE_PATH, "models")
 
 
 # Search in Models folder and repository root
