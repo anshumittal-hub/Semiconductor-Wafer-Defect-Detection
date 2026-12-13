@@ -1,4 +1,4 @@
-streamlit
+streamline
 tensorflow
 numpy
 pillow
