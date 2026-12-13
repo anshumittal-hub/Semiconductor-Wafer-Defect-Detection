@@ -103,13 +103,13 @@ These are the results reported by the current project evaluation. Further indepe
 
 6. Project Visualizations
 
-Defect Distribution
+1. Defect Distribution
 
-Training Performance
+2. Training Performance
 
-Confusion Matrix
+3. Confusion Matrix
 
-Project Architecture
+4. Project Architecture
 
 7. Technology Stack
 
